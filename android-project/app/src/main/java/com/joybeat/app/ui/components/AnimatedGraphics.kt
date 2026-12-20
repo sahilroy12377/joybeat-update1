@@ -356,18 +356,22 @@ fun UnknownRadarPulse(
             )
         }
 
-        Icon(
-            imageVector = Icons.Rounded.WarningAmber,
-            contentDescription = "Unknown device alert",
-            tint = ink,
-            modifier = Modifier
-                .size(size * 0.28f)
-                .graphicsLayer {
-                    scaleX = coreScale
-                    scaleY = coreScale
-                }
-        )
-    }
+        Box(
+            modifier = Modifier.size(size * 0.28f),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.WarningAmber,
+                contentDescription = "Unknown device alert",
+                tint = ink,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .graphicsLayer {
+                        scaleX = coreScale
+                        scaleY = coreScale
+                    }
+            )
+        }
 }
 
 @Composable
