@@ -31,7 +31,7 @@ jobs:
             gradle wrapper --gradle-version 8.9 --distribution-type bin
           fi
           chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
+          ./gradlew assembleDebug --console=plain --warning-mode=none
 
       - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
