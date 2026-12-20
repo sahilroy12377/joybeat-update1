@@ -598,12 +598,11 @@ fun Activity24hChart(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(126.dp)
-        ) {
+         ) {
             val count = 24
             val gap = 4.dp.toPx()
             val barWidth = ((size.width - gap * (count - 1)) / count).coerceAtLeast(2f)
-            val maxHeight = size.height - 6.dp.toPx()
-
+            val maxHeight = (size.height - 6.dp.toPx()).coerceAtLeast(0f)
             for (hr in 0 until count) {
                 val x = hr * (barWidth + gap)
                 var currentBottom = size.height
