@@ -128,7 +128,6 @@ fun FloatingDeviceArtwork(
     )
 
     val floatY = floatPhase * if (isActive) 7f else 4.5f
-    // Shadow responds physically to height & 3D tilt: larger/brighter as artwork lowers, drifts gently with tiltY.
     val shadowWidthScale = 0.88f + (floatPhase + 1f) * 0.14f
     val shadowAlpha = (if (isActive) 0.42f else 0.28f) + (floatPhase + 1f) * (if (isActive) 0.12f else 0.08f)
     val shadowDriftX = tiltY * 1.1f
@@ -150,7 +149,6 @@ fun FloatingDeviceArtwork(
 
     val motionModifier = Modifier
         .size(size * 0.88f)
-        .align(Alignment.Center)
         .graphicsLayer {
             translationY = floatY - size.toPx() * 0.04f
             rotationY = tiltY
@@ -164,7 +162,6 @@ fun FloatingDeviceArtwork(
         contentAlignment = Alignment.Center,
         modifier = modifier.size(size)
     ) {
-        // Animated moving ambient ground shadow / tinted glow underneath product
         Canvas(
             modifier = Modifier
                 .fillMaxWidth(0.92f)
@@ -180,7 +177,6 @@ fun FloatingDeviceArtwork(
             val rx = this.size.width * 0.48f
             val ry = this.size.height * 0.44f
 
-            // Flatten radial gradient vertically into a soft ambient ground glow oval
             scale(scaleX = 1f, scaleY = (ry / rx).coerceAtLeast(0.18f), pivot = center) {
                 drawCircle(
                     brush = Brush.radialGradient(
@@ -201,7 +197,7 @@ fun FloatingDeviceArtwork(
                 bitmap = bitmap,
                 contentDescription = device.displayName,
                 contentScale = ContentScale.Fit,
-                modifier = motionModifier
+                modifier = motionModifier.align(Alignment.Center)
             )
         } else {
             Image(
@@ -214,7 +210,7 @@ fun FloatingDeviceArtwork(
                 ),
                 contentDescription = device.displayName,
                 contentScale = ContentScale.Fit,
-                modifier = motionModifier
+                modifier = motionModifier.align(Alignment.Center)
             )
         }
     }
@@ -372,6 +368,7 @@ fun UnknownRadarPulse(
                     }
             )
         }
+    }
 }
 
 @Composable
@@ -598,7 +595,7 @@ fun Activity24hChart(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(126.dp)
-         ) {
+        ) {
             val count = 24
             val gap = 4.dp.toPx()
             val barWidth = ((size.width - gap * (count - 1)) / count).coerceAtLeast(2f)
