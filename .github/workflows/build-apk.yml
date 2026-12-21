@@ -14,11 +14,15 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
       - name: Build Debug APK
+        working-directory: android-project
         run: |
-          cd android-project
+          if [ ! -f ./gradlew ]; then
+            gradle wrapper --no-daemon
+          fi
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: joybeat-debug-apk
